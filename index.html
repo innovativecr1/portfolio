@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayank Barnwal — Apple Developer Academy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111111;
+    --dark: #1a1a1a;
+    --dark-mid: #242424;
+    --mid: #2e2e2e;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(255,255,255,0.14);
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-muted: #636366;
+    --accent: #f5f5f7;
+    --accent-blue: #0a84ff;
+    --accent-warm: #ff9f0a;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 3rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 3rem 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(10,132,255,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(255,159,10,0.05) 0%, transparent 60%),
+      var(--black);
+  }
+  .hero-grid-line {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 820px; }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    background: var(--text-muted);
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: rgba(245,245,247,0.55);
+  }
+  .hero-tagline {
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 600px;
+    margin: 2rem 0 3.5rem;
+  }
+  .hero-tagline strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    border-top: 0.5px solid var(--border);
+    padding-top: 2rem;
+  }
+  .hero-stat-num {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--text-muted);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)} }
+
+  /* ── ABOUT ─────────────────────────────────────────── */
+  .about {
+    padding: 100px 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .about-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-title {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .about-meta { display: flex; flex-direction: column; gap: 1.2rem; }
+  .about-meta-item {}
+  .about-meta-key {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .about-meta-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+  .about-body p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--text-secondary);
+    margin-bottom: 1.4rem;
+  }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-body p strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  .about-pull {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--text-primary);
+    border-left: 2px solid var(--accent-blue);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  /* ── SECTION HEADER ────────────────────────────────── */
+  .section-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 3rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 0.5px solid var(--border);
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+  .section-count {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--border-light);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── PROJECTS ──────────────────────────────────────── */
+  .projects {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 3rem 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--off-black);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .project-card:hover { border-color: var(--border-light); }
+
+  .project-card-inner {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 280px;
+  }
+
+  .project-sidebar {
+    padding: 2.5rem 2rem;
+    border-right: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--dark);
+  }
+
+  .project-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+  .project-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-muted);
+    border: 0.5px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .badge-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .badge-self { color: #30d158; }
+  .badge-work { color: #0a84ff; }
+  .badge-wip { color: #ff9f0a; }
+
+  .sidebar-meta {}
+  .sidebar-meta-row {
+    margin-bottom: 1rem;
+  }
+  .sidebar-meta-key {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .sidebar-meta-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .sidebar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 0.8rem;
+  }
+  .sidebar-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-muted);
+    border: 0.5px solid var(--border);
+  }
+
+  .project-body {
+    padding: 2.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-title {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-summary {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .why-how-what {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    flex: 1;
+  }
+
+  .whw-block {}
+  .whw-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+  .whw-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .whw-text strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .project-outcome {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* highlight bar on left */
+  .project-card.featured::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent-blue);
+    border-radius: 2px 0 0 2px;
+  }
+  .project-card.wip-card::before {
+    background: var(--accent-warm);
+  }
+
+  /* ── CRITERIA SECTION ──────────────────────────────── */
+  .criteria {
+    background: var(--off-black);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 80px 3rem;
+  }
+  .criteria-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .criteria-item {
+    padding: 2.5rem;
+    background: var(--dark);
+    position: relative;
+  }
+  .criteria-item:nth-child(odd) { border-right: 0.5px solid var(--border); }
+  .criteria-item:nth-child(1),
+  .criteria-item:nth-child(2) { border-bottom: 0.5px solid var(--border); }
+
+  .criteria-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ci-blue { background: rgba(10,132,255,0.15); }
+  .ci-warm { background: rgba(255,159,10,0.15); }
+  .ci-green { background: rgba(48,209,88,0.15); }
+  .ci-purple { background: rgba(191,90,242,0.15); }
+
+  .criteria-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .criteria-desc {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .criteria-check {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-top: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    background: rgba(48,209,88,0.1);
+    color: #30d158;
+  }
+
+  /* ── CLOSING SECTION ────────────────────────────────── */
+  .closing {
+    padding: 120px 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .closing-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .closing-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.15;
+    color: var(--text-primary);
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .closing-body {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+
+  /* ── FOOTER ────────────────────────────────────────── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+  }
+  .footer-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── TIMELINE / IMPACT STRIP ─────────────────────────── */
+  .impact-strip {
+    border-top: 0.5px solid var(--border);
+    background: var(--dark);
+    padding: 2.5rem 3rem;
+    overflow: hidden;
+  }
+  .impact-rail {
+    display: flex;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .impact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .impact-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    flex-shrink: 0;
+  }
+  .impact-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── PRINT MEDIA ────────────────────────────────────── */
+  @media print {
+    nav { display: none; }
+    .hero { min-height: auto; padding: 40px 2rem 40px; }
+    .hero-bg, .hero-grid-line { display: none; }
+    body { background: white; color: #111; font-size: 13px; }
+    :root {
+      --black: #fff;
+      --off-black: #f9f9f9;
+      --dark: #f4f4f4;
+      --dark-mid: #ebebeb;
+      --border: rgba(0,0,0,0.1);
+      --border-light: rgba(0,0,0,0.18);
+      --text-primary: #111;
+      --text-secondary: #444;
+      --text-muted: #888;
+    }
+    .project-card-inner { grid-template-columns: 180px 1fr; }
+    .why-how-what { grid-template-columns: 1fr; gap: 0.8rem; }
+    .criteria-grid { grid-template-columns: 1fr 1fr; }
+    .section-count { display: none; }
+    .closing, footer { padding: 2rem; }
+    .about { grid-template-columns: 1fr 2fr; gap: 2rem; }
+    .hero-scroll-hint { display: none; }
+    .scroll-arrow { display: none; }
+  }
+
+  @media (max-width: 780px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero, .about, .section-header, .projects, .criteria, .closing, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero { padding-top: 90px; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .project-card-inner { grid-template-columns: 1fr; }
+    .project-sidebar { border-right: none; border-bottom: 0.5px solid var(--border); }
+    .why-how-what { grid-template-columns: 1fr; }
+    .criteria-grid { grid-template-columns: 1fr; }
+    .criteria-item:nth-child(odd) { border-right: none; }
+    .criteria-item:nth-child(1),
+    .criteria-item:nth-child(2) { border-bottom: 0.5px solid var(--border); }
+    .hero-stats { gap: 2rem; }
+    .impact-rail { flex-wrap: wrap; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Mayank Barnwal</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#fit">ADA Fit</a></li>
+  </ul>
+  <span class="nav-badge">Tech Track · ADA 2025</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Apple Developer Academy — Portfolio</p>
+    <h1 class="hero-name">Mayank<br><em>Barnwal</em></h1>
+    <p class="hero-tagline">
+      <strong>I build things I can't find in a store.</strong><br>
+      From a wheelchair that obeys your eyes to a robot that can shrink to fit a collapsing mine — every project started with a problem I couldn't stop thinking about.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Projects</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Prototypes</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">IIT</div>
+        <div class="hero-stat-label">ISM Validated</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">∞</div>
+        <div class="hero-stat-label">Iterations</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    Scroll
+    <div class="scroll-arrow">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 2v6M2.5 5.5L5 8l2.5-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div class="impact-strip">
+  <div class="impact-rail">
+    <div class="impact-item"><div class="impact-dot"></div><span class="impact-text">Eye-gaze wheelchair — presented to national government ministers</span></div>
+    <div class="impact-item"><div class="impact-dot" style="background:#ff9f0a"></div><span class="impact-text">Width-contracting robot — first of its kind, faculty-validated</span></div>
+    <div class="impact-item"><div class="impact-dot" style="background:#30d158"></div><span class="impact-text">Agricultural robot developed & tested at IIT (ISM) Dhanbad</span></div>
+    <div class="impact-item"><div class="impact-dot" style="background:#bf5af2"></div><span class="impact-text">OTA firmware system on CAN bus — ESP32 · industrial grade</span></div>
+    <div class="impact-item"><div class="impact-dot" style="background:#ff375f"></div><span class="impact-text">AI STEM teaching robot — active 2025</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div>
+      <p class="about-label">About</p>
+      <h2 class="about-title">Engineer,<br>builder,<br>restless maker.</h2>
+      <div class="about-meta">
+        <div class="about-meta-item">
+          <div class="about-meta-key">Track</div>
+          <div class="about-meta-val">Tech</div>
+        </div>
+        <div class="about-meta-item">
+          <div class="about-meta-key">Background</div>
+          <div class="about-meta-val">IIT (ISM) Dhanbad</div>
+        </div>
+        <div class="about-meta-item">
+          <div class="about-meta-key">Focus</div>
+          <div class="about-meta-val">Embedded Systems · Robotics · AI</div>
+        </div>
+        <div class="about-meta-item">
+          <div class="about-meta-key">Also</div>
+          <div class="about-meta-val">Educator · Maker Workshop Facilitator · Open-Source Hardware YouTube</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-body">
+      <div class="about-pull">
+        "I build things I can't find in a store."
+      </div>
+      <p>
+        From a wheelchair that responds to the direction of someone's gaze, to a rescue robot that contracts its own width to navigate a collapsed mine — every project I've started began with a problem I couldn't stop thinking about, and ended with something that didn't exist before.
+      </p>
+      <p>
+        I've built in bedrooms, learned in labs at <strong>IIT (ISM) Dhanbad</strong>, written firmware for industrial machines, and taught electronics to students who'd never touched a microcontroller. Right now, I'm building an <strong>AI-powered robot that teaches STEM to school children</strong> — because I believe the most powerful thing a robot can do isn't lift or drill: it's make someone curious.
+      </p>
+      <p>
+        I'm not looking for a place to learn how to build apps. I'm looking for a place where what I build <strong>actually changes something</strong> — and where the people around me are just as restless about that as I am.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<div class="section-header" id="projects">
+  <div>
+    <p class="section-eyebrow">Work</p>
+    <h2 class="section-title">Selected Projects</h2>
+  </div>
+  <div class="section-count">05</div>
+</div>
+
+<div class="projects">
+
+  <!-- PROJECT 1 -->
+  <article class="project-card featured">
+    <div class="project-card-inner">
+      <div class="project-sidebar">
+        <div>
+          <p class="project-num">01 / 05</p>
+          <div class="project-type-badge badge-self"><div class="badge-dot"></div>Self-Initiated</div>
+          <div class="sidebar-meta">
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Timeline</div>
+              <div class="sidebar-meta-val">Multi-year · 3 prototypes</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Role</div>
+              <div class="sidebar-meta-val">Sole Designer · Engineer · Builder</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Status</div>
+              <div class="sidebar-meta-val">Completed · Presented nationally</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">Eye Tracking</span>
+          <span class="sidebar-tag">IR Sensors</span>
+          <span class="sidebar-tag">MPU-6050</span>
+          <span class="sidebar-tag">Motor Control</span>
+          <span class="sidebar-tag">Assistive Tech</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">The Wheelchair That<br>Listened to Your Eyes</h3>
+        <p class="project-summary">
+          A mobility device that evolved across three prototypes — from voice-activation to head-tracking to pure eye-gaze control — so that even someone with no hand, speech, or head movement could navigate independently.
+        </p>
+        <div class="why-how-what">
+          <div class="whw-block">
+            <div class="whw-label">↳ Why</div>
+            <div class="whw-text">
+              What is the minimum a person needs to move through the world? Hands? Not always. Voice? Not for everyone. The answer I couldn't shake: <strong>just the direction of their eyes</strong>.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ How</div>
+            <div class="whw-text">
+              <strong>P1</strong> — Voice module. Worked, but excluded speech-impaired users. <strong>P2</strong> — MPU-6050 gyro head-tilt. Better, but not if neck movement was gone. <strong>P3</strong> — IR eye-tracking: gaze direction → motor commands.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ What</div>
+            <div class="whw-text">
+              Presented to <strong>national government electronics ministers</strong>. Selected as an innovative assistive tech project. Each rebuild wasn't failure — it was the next question answered.
+            </div>
+          </div>
+        </div>
+        <div class="project-outcome">
+          Learned: Engineering for accessibility means asking, repeatedly, "who is still left out?" — and refusing to stop until the answer is "nobody."
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 2 -->
+  <article class="project-card">
+    <div class="project-card-inner">
+      <div class="project-sidebar">
+        <div>
+          <p class="project-num">02 / 05</p>
+          <div class="project-type-badge badge-self"><div class="badge-dot"></div>Self-Initiated</div>
+          <div class="sidebar-meta">
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Timeline</div>
+              <div class="sidebar-meta-val">Self-initiated</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Role</div>
+              <div class="sidebar-meta-val">Mechanical Designer · Engineer · Builder</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Status</div>
+              <div class="sidebar-meta-val">Completed · Faculty-validated</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">Robotics</span>
+          <span class="sidebar-tag">CAD</span>
+          <span class="sidebar-tag">Mechanical Linkage</span>
+          <span class="sidebar-tag">Rescue Tech</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">The Robot<br>That Could Shrink</h3>
+        <p class="project-summary">
+          A mine-rescue robot with a first-of-its-kind lateral width-contraction mechanism — designed to navigate through irregular, collapsing tunnels that no existing rescue robot could reach.
+        </p>
+        <div class="why-how-what">
+          <div class="whw-block">
+            <div class="whw-label">↳ Why</div>
+            <div class="whw-text">
+              Robots could shrink in height or length. <strong>No robot could contract its width.</strong> In real mine collapses, tunnels get narrower — asymmetrically, unpredictably. Nobody had solved this.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ How</div>
+            <div class="whw-text">
+              No reference designs. <strong>Designed from first principles</strong>: a mechanical linkage system allowing the chassis to compress sideways while maintaining structural integrity and drive capacity. Multiple CAD revisions and stress tests.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ What</div>
+            <div class="whw-text">
+              Faculty's reaction: <em>"No one has done this before."</em> The most valuable engineering problems hide in the gaps everyone else walked past.
+            </div>
+          </div>
+        </div>
+        <div class="project-outcome">
+          Learned: Constraints that seem impossible often just mean nobody has committed enough time to them yet. The mechanism existed. I just had to find it.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 3 -->
+  <article class="project-card">
+    <div class="project-card-inner">
+      <div class="project-sidebar">
+        <div>
+          <p class="project-num">03 / 05</p>
+          <div class="project-type-badge badge-self"><div class="badge-dot"></div>Self-Initiated</div>
+          <div class="sidebar-meta">
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Timeline</div>
+              <div class="sidebar-meta-val">Developed at IIT (ISM) Dhanbad</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Role</div>
+              <div class="sidebar-meta-val">Project Lead · Builder</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Status</div>
+              <div class="sidebar-meta-val">Prototype completed · Showcased at IIT ISM</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">Autonomous Nav</span>
+          <span class="sidebar-tag">Agriculture</span>
+          <span class="sidebar-tag">IIT ISM</span>
+          <span class="sidebar-tag">Field Testing</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Krishi Bot:<br>The Robot for the Fields</h3>
+        <p class="project-summary">
+          An autonomous agricultural robot built to assist Indian farmers with repetitive field tasks — developed and stress-tested in the labs of IIT (ISM) Dhanbad, one of India's premier technical institutions.
+        </p>
+        <div class="why-how-what">
+          <div class="whw-block">
+            <div class="whw-label">↳ Why</div>
+            <div class="whw-text">
+              Indian agriculture is still brutally physical. Millions of farmers spend entire seasons on exhausting, repetitive labour. <strong>What if that could be handled by something I could build?</strong>
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ How</div>
+            <div class="whw-text">
+              Built and assembled in <strong>IIT ISM's labs</strong> with faculty support. Real field conditions: uneven soil, irregular rows, humidity, vibration. Every failure taught me something. Revised the design based on what broke and why.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ What</div>
+            <div class="whw-text">
+              Working prototype presented to the IIT ISM faculty research community. The field doesn't care about your CAD drawings — this forced a higher standard.
+            </div>
+          </div>
+        </div>
+        <div class="project-outcome">
+          Learned: The gap between a working prototype and a useful one is measured in real-world conditions. Being around researchers who held everything to a higher standard made me raise mine.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 4 -->
+  <article class="project-card">
+    <div class="project-card-inner">
+      <div class="project-sidebar">
+        <div>
+          <p class="project-num">04 / 05</p>
+          <div class="project-type-badge badge-work"><div class="badge-dot"></div>Work Assignment</div>
+          <div class="sidebar-meta">
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Year</div>
+              <div class="sidebar-meta-val">2024</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Role</div>
+              <div class="sidebar-meta-val">Firmware Engineer</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Status</div>
+              <div class="sidebar-meta-val">Completed and delivered</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">ESP32</span>
+          <span class="sidebar-tag">ESP-IDF</span>
+          <span class="sidebar-tag">CAN Bus</span>
+          <span class="sidebar-tag">Bootloader</span>
+          <span class="sidebar-tag">OTA Updates</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">Firmware Update<br>Without Touching the Machine</h3>
+        <p class="project-summary">
+          An Over-the-Air (OTA) firmware update system built on top of a CAN bus — allowing industrial embedded devices to receive wireless firmware updates without physical access, downtime, or a technician on-site.
+        </p>
+        <div class="why-how-what">
+          <div class="whw-block">
+            <div class="whw-label">↳ Why</div>
+            <div class="whw-text">
+              Industrial embedded devices can run for years inside machines. Traditional firmware updates: send someone with a cable. That means downtime, sometimes danger. <strong>Build OTA on CAN</strong> — nobody had done it quite this way.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ How</div>
+            <div class="whw-text">
+              Designed the full update workflow: <strong>chunk-based firmware transfer</strong> over CAN, dual-partition bootloader with fallback, checksum validation, and error recovery. Every decision had to account for failure.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ What</div>
+            <div class="whw-text">
+              System delivered and working. Industrial devices update over CAN without physical intervention. Firmware engineering taught me to think in layers: hardware → protocol → application logic, all at once.
+            </div>
+          </div>
+        </div>
+        <div class="project-outcome">
+          Learned: Firmware engineering is a different kind of humility. There are no helpful error messages. When something breaks you get silence — or worse, incorrect behavior that looks correct.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 5 (WIP) -->
+  <article class="project-card wip-card featured">
+    <div class="project-card-inner">
+      <div class="project-sidebar">
+        <div>
+          <p class="project-num">05 / 05</p>
+          <div class="project-type-badge badge-wip"><div class="badge-dot"></div>Active · In Progress</div>
+          <div class="sidebar-meta">
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Timeline</div>
+              <div class="sidebar-meta-val">2025 – Present</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Role</div>
+              <div class="sidebar-meta-val">Designer · Builder · Product Thinker</div>
+            </div>
+            <div class="sidebar-meta-row">
+              <div class="sidebar-meta-key">Status</div>
+              <div class="sidebar-meta-val">🔄 Actively iterating</div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-tags">
+          <span class="sidebar-tag">AI / NLP</span>
+          <span class="sidebar-tag">Robotics</span>
+          <span class="sidebar-tag">STEM Ed</span>
+          <span class="sidebar-tag">Human-Robot</span>
+          <span class="sidebar-tag">India Schools</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title">The Robot That Teaches<br><span style="color:var(--accent-warm)">✦ Work in Progress</span></h3>
+        <p class="project-summary">
+          An AI-powered robot being built to teach STEM to school students — making abstract concepts tangible through real-time interaction, demonstration, and conversation in classrooms across India.
+        </p>
+        <div class="why-how-what">
+          <div class="whw-block">
+            <div class="whw-label">↳ Why</div>
+            <div class="whw-text">
+              Most Indian students memorize equations about forces and circuits — and never touch the thing those equations describe. <strong>What if the robot was the teacher?</strong> What if a student could ask it and watch the answer happen?
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ How</div>
+            <div class="whw-text">
+              AI layer for <strong>natural language interaction</strong> — students ask questions, request demonstrations, engage through dialogue. Robot maps intent to physical demonstrations in real-time. Hardest part: making it survive a classroom of ten-year-olds.
+            </div>
+          </div>
+          <div class="whw-block">
+            <div class="whw-label">↳ What</div>
+            <div class="whw-text">
+              Every test with a real student teaches me more about <em>teaching</em> than engineering. The project I'm in the middle of — and <strong>exactly why I need Apple Developer Academy</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="project-outcome" style="color: rgba(255,159,10,0.8);">
+          I've hit the limit of what I can figure out alone. The next version of this robot needs people who think differently than I do. That's why I'm here.
+        </div>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- CRITERIA / ADA FIT -->
+<section class="criteria" id="fit">
+  <div class="criteria-inner">
+    <p class="section-eyebrow">Why Apple Developer Academy</p>
+    <h2 class="section-title" style="margin-bottom:0; font-size:36px; letter-spacing:-0.02em;">How I meet every criterion</h2>
+    <div class="criteria-grid">
+
+      <div class="criteria-item">
+        <div class="criteria-icon ci-blue">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6L15 6.2l-3 2.9.7 4.1L9 11.1l-3.7 2.1.7-4.1L3 6.2l4.2-.6L9 2z" stroke="#0a84ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="criteria-title">Interest &amp; Motivation</div>
+        <div class="criteria-desc">Every project here is self-initiated. No class assignment forced me to build an eye-tracking wheelchair or invent a width-contracting robot. These are the things I couldn't stop building.</div>
+        <span class="criteria-check">✓ 4 of 5 projects fully self-initiated</span>
+      </div>
+
+      <div class="criteria-item">
+        <div class="criteria-icon ci-warm">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 15l4-8 4 4 3-6 1 10" stroke="#ff9f0a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="4" r="1.5" stroke="#ff9f0a" stroke-width="1.2"/></svg>
+        </div>
+        <div class="criteria-title">Creativity &amp; Expression</div>
+        <div class="criteria-desc">Novel mechanisms — lateral width-contraction, gaze-driven motor control — that faculty confirmed had no prior art. The storytelling here shows process, not just outcomes.</div>
+        <span class="criteria-check">✓ Two first-of-their-kind mechanisms</span>
+      </div>
+
+      <div class="criteria-item">
+        <div class="criteria-icon ci-green">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2v14M2 9h14" stroke="#30d158" stroke-width="1.4" stroke-linecap="round"/><path d="M5 5l8 8M13 5l-8 8" stroke="#30d158" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/></svg>
+        </div>
+        <div class="criteria-title">Interdisciplinary Potential</div>
+        <div class="criteria-desc">Hardware + firmware + AI + education. I cross between disciplines naturally: robotics in one hand, bootloader design in the other, and an AI teaching robot currently in progress.</div>
+        <span class="criteria-check">✓ Embedded · Mechanical · AI · Ed-Tech</span>
+      </div>
+
+      <div class="criteria-item">
+        <div class="criteria-icon ci-purple">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 9l3 3 6-6" stroke="#bf5af2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="2" width="14" height="14" rx="3" stroke="#bf5af2" stroke-width="1.2"/></svg>
+        </div>
+        <div class="criteria-title">Work Ethics &amp; Excellence</div>
+        <div class="criteria-desc">Three wheelchair iterations. IIT ISM faculty validation. Industrial firmware delivered. I finish what I start — and I restart when the first version isn't good enough.</div>
+        <span class="criteria-check">✓ Every project completed or actively shipped</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <p class="closing-eyebrow">Looking forward</p>
+  <h2 class="closing-title">The next version of this robot needs people who think differently than I do.</h2>
+  <p class="closing-body">
+    I've run maker workshops, taught Arduino to students who'd never touched electronics, and built an educational YouTube channel on open-source hardware. I've seen the transformation in a student's face when they finally touch the thing they've only ever read about.
+    <br><br>
+    That transformation is what I'm trying to scale. Apple Developer Academy is where that becomes possible.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Mayank Barnwal — Tech Track</span>
+  <span class="footer-meta">Apple Developer Academy Indonesia · Portfolio 2025</span>
+</footer>
+
+</body>
+</html>
